@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.4.6] - 2026-12-02
+
 ### Fixed
 
 - File and directory names are now percent-encoded in the sitemap URLs. A name with a space, a
