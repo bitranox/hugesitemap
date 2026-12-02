@@ -6,6 +6,15 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- File and directory names are now percent-encoded in the sitemap URLs. A name with a space, a
+  non-ASCII letter, `%`, `#` or `?` used to reach `<loc>` as raw text (`.../Batterie Warnhinweis
+  A4.pdf`), which is not a valid URL and which a crawler may reject or cut off at the `#`; it is
+  now written as `.../Batterie%20Warnhinweis%20A4.pdf`, with non-ASCII letters encoded as UTF-8
+  (`f%C3%BC`). The configured `base_url` and `[[site.directory]].url` prefixes are left as they
+  are.
+
 ## [2.4.5] - 2026-11-18
 
 ### Changed

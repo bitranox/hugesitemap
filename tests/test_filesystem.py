@@ -38,6 +38,14 @@ def test_emits_directory_and_file_urls(tmp_path: Path) -> None:
     assert f"{PREFIX}top.pdf" in locs
 
 
+def test_names_with_spaces_and_umlauts_become_encoded_urls(tmp_path: Path) -> None:
+    (tmp_path / "F\u00fcll systeme").mkdir()
+    (tmp_path / "F\u00fcll systeme" / "Warnhinweis A4.pdf").write_bytes(b"pdf")
+    locs = _locs(tmp_path, FilterSpec())
+    assert f"{PREFIX}F%C3%BCll%20systeme/" in locs
+    assert f"{PREFIX}F%C3%BCll%20systeme/Warnhinweis%20A4.pdf" in locs
+
+
 def test_directory_urls_have_trailing_slash(tmp_path: Path) -> None:
     _build_tree(tmp_path)
     entries = list(

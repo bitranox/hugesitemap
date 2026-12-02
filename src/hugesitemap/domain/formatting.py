@@ -15,6 +15,7 @@ Contents:
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from urllib.parse import quote
 
 
 def mtime_to_utc(mtime: float) -> datetime:
@@ -79,6 +80,13 @@ def join_url(prefix: str, relpath: str) -> str:
     placed between prefix and relpath; an empty ``relpath`` yields the prefix
     with a guaranteed trailing slash.
 
+    The relative path is a filesystem name, so it is percent-encoded as UTF-8
+    (RFC 3986): a space, a non-ASCII letter, ``%``, ``#`` or ``?`` in a file
+    name would otherwise produce an invalid or truncated sitemap URL. An
+    undecodable byte that ``os.walk`` hands back as a lone surrogate is encoded
+    as that original byte. The prefix comes from the configuration and is
+    already a URL, so it is left as it is.
+
     Args:
         prefix: URL prefix, with or without a trailing slash.
         relpath: Forward-slash relative path (may be empty).
@@ -91,12 +99,14 @@ def join_url(prefix: str, relpath: str) -> str:
         'https://media.example.com/a000/000/file.pdf'
         >>> join_url("https://media.example.com/a000", "")
         'https://media.example.com/a000/'
+        >>> join_url("https://media.example.com/a000/", "000/data sheet.pdf")
+        'https://media.example.com/a000/000/data%20sheet.pdf'
     """
     base = prefix.rstrip("/")
     tail = relpath.strip("/")
     if not tail:
         return f"{base}/"
-    return f"{base}/{tail}"
+    return f"{base}/{quote(tail.encode('utf-8', 'surrogateescape'), safe='/')}"
 
 
 __all__ = [

@@ -66,6 +66,29 @@ def test_join_url(prefix: str, relpath: str, expected: str) -> None:
     assert join_url(prefix, relpath) == expected
 
 
+@pytest.mark.parametrize(
+    ("relpath", "expected_tail"),
+    [
+        ("Batterie Warnhinweis A4.pdf", "Batterie%20Warnhinweis%20A4.pdf"),
+        ("Batterief\u00fcllsysteme/24_volt.pdf", "Batterief%C3%BCllsysteme/24_volt.pdf"),
+        ("100%.pdf", "100%25.pdf"),
+        ("a#b?c.pdf", "a%23b%3Fc.pdf"),
+        ("x\udcffy.pdf", "x%FFy.pdf"),
+        ("plain-name_1.~v2.pdf", "plain-name_1.~v2.pdf"),
+    ],
+)
+def test_join_url_percent_encodes_the_path(relpath: str, expected_tail: str) -> None:
+    # A filesystem name is raw text; a sitemap <loc> must be a valid URL (RFC 3986), so a space,
+    # a non-ASCII letter, '%', '#' or '?' in a name must not reach the URL unencoded.
+    # "\udcff" is how os.walk hands back an undecodable byte 0xFF (surrogateescape).
+    assert join_url("https://x.test/a/", relpath) == f"https://x.test/a/{expected_tail}"
+
+
+def test_join_url_leaves_the_prefix_alone() -> None:
+    # The prefix comes from the config and is already a URL; only the filesystem part is encoded.
+    assert join_url("https://x.test/a%20b/", "c d.pdf") == "https://x.test/a%20b/c%20d.pdf"
+
+
 _SEGMENT = st.text(alphabet="abcXYZ0123_-.", min_size=0, max_size=12)
 
 

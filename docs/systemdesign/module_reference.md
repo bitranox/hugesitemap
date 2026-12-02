@@ -141,12 +141,12 @@ imports.
 
 ### formatting.py - Pure serialization helpers
 
-| Function                    | Description                                                          |
-|-----------------------------|----------------------------------------------------------------------|
-| `mtime_to_utc(mtime)`       | Epoch seconds (an `os.stat` mtime) to a timezone-aware UTC datetime  |
-| `iso8601_z(moment)`         | UTC datetime to `YYYY-MM-DDTHH:MM:SSZ`                               |
-| `format_priority(value)`    | Float to a fixed 4-decimal string                                    |
-| `join_url(prefix, relpath)` | Join a URL prefix with a relative path, collapsing duplicate slashes |
+| Function                    | Description                                                                                                         |
+|-----------------------------|---------------------------------------------------------------------------------------------------------------------|
+| `mtime_to_utc(mtime)`       | Epoch seconds (an `os.stat` mtime) to a timezone-aware UTC datetime                                                 |
+| `iso8601_z(moment)`         | UTC datetime to `YYYY-MM-DDTHH:MM:SSZ`                                                                              |
+| `format_priority(value)`    | Float to a fixed 4-decimal string                                                                                   |
+| `join_url(prefix, relpath)` | Join a URL prefix with a relative path, collapsing duplicate slashes; the relative path is percent-encoded as UTF-8 |
 
 ### limits.py - Size limits and chunking
 
@@ -285,11 +285,11 @@ with a CLI-ready message.
 
 ### logging/setup.py - Logging initialization
 
-| Symbol                                      | Description                                                                                                                                                                                                                                                                                                        |
-|---------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `LoggingConfigModel`                        | Pydantic model for the `[lib_log_rich]` config section (extra fields pass through)                                                                                                                                                                                                                                 |
-| `init_logging(config, *, dotenv_path=None)` | Idempotent lib_log_rich runtime initialization from layered config; copies only the `LOG_*` lines of the `--env-file` (or the nearest `.env` up to the project root) into the environment                                                                                                                          |
-| `InvalidLoggingConfigError`                 | A `ConfigurationError` carrying one line per refused `[lib_log_rich]` value or `LOG_*` variable (`lib_log_rich.<key>: <reason>`, or lib_log_rich's own message for a value only it refuses); raised after logging started with its defaults; the root records it like a load failure (`config_load.start_logging`) |
+| Symbol | Description |
+|---|---|
+| `LoggingConfigModel` | Pydantic model for the `[lib_log_rich]` config section (extra fields pass through) |
+| `init_logging(config, *, dotenv_path=None)` | Idempotent lib_log_rich runtime initialization from layered config; copies only the `LOG_*` lines of the `--env-file` (or the nearest `.env` up to the project root) into the environment |
+| `InvalidLoggingConfigError` | A `ConfigurationError` carrying one line per refused `[lib_log_rich]` value or `LOG_*` variable (`lib_log_rich.<key>: <reason>`, or lib_log_rich's own message for a value only it refuses); raised after logging started with its defaults; the root records it like a load failure (`config_load.start_logging`) |
 
 ---
 
