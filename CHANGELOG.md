@@ -6,6 +6,15 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- `--set` values are read with pydantic-core instead of orjson. A value holding a byte that is not
+  valid UTF-8, `NaN`, `Infinity` or a number too large to be finite stays the text given, as
+  before.
+- Runtime floors raised: `lib_log_rich>=8.3.1`, `lib_layered_config>=9.1.1` and
+  `igittigitt>=2.7.5`, the releases without orjson (`lib_layered_config` 9.1.1 also keeps an
+  environment value holding a byte that is not valid UTF-8 as text).
+
 ## [2.4.6] - 2026-12-02
 
 ### Fixed
