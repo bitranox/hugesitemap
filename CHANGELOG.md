@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.4.7] - 2026-12-13
+
 ### Changed
 
 - `--set` values are read with pydantic-core instead of orjson. A value holding a byte that is not
